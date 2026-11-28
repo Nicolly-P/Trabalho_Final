@@ -39,11 +39,69 @@ Confira algumas imagens do projeto:
 ## 📂 Estrutura do projeto
 
 ```text
-santa-gloria/
+Santa-Gloria/
 │
-├── pasta-principal/
-├── arquivos-do-projeto/
-├── imagens/
+├── index.html
+│
+├── pages/
+│   ├── historia.html
+│   ├── porta.html
+│   ├── corredor1.html
+│   ├── corredor2.html
+│   ├── paredeDireita.html
+│   ├── paredeDireita2.html
+│   ├── paredeEsquerda.html
+│   ├── paredeEsquerda2.html
+│   ├── cenario3.html
+│   └── solitaria.html
+│
+├── css/
+│   ├── style.css
+│   ├── historia.css
+│   ├── inventario.css
+│   ├── porta.css
+│   ├── corredor1.css
+│   ├── corredor2.css
+│   ├── paredeDireita.css
+│   ├── paredeEsquerda.css
+│   └── cenario3.css
+│
+├── js/
+│   ├── menu/
+│   │   └── script.js
+│   │
+│   ├── sistemas/
+│   │   ├── configuracoes.js
+│   │   ├── inventario.js
+│   │   └── musica.js
+│   │
+│   ├── historia/
+│   │   ├── objetivos.js
+│   │   ├── painel.js
+│   │   ├── porta.js
+│   │   ├── dialogo1.js
+│   │   ├── dialogo2.js
+│   │   ├── corredor1.js
+│   │   └── corredor2.js
+│   │
+│   └── cenario3/
+│   │   ├── caderno.js
+│   │   └── dialogo3.js
+│   │
+├── assets/
+│   ├── images/
+│   │   ├── personagens/
+│   │   ├── cenarios/
+│   │   ├── itens/
+│   │   └── interface/
+│   │
+│   ├── audio/
+│   │   ├── musicas/
+│   │   └── efeitos-sonoros/
+│   │
+│   └── fonts/
+│   │   ├── fonte.ttf/
+│   │   └── sangue.ttf
 │
 └── README.md
 ```
