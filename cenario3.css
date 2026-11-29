@@ -1,0 +1,1011 @@
+
+* {
+    box-sizing: border-box;
+}
+
+/* FADE-IN DA TELA DA HISTÓRIA */
+.fade-in-historia body {
+    animation: aparecerHistoria 1.5s ease-in-out both;
+}
+
+@keyframes aparecerHistoria {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: black;
+    font-family: Arial, sans-serif;
+}
+
+/* CENÁRIO */
+#cenario {
+    position: absolute;
+    aspect-ratio: 16 / 9;
+    width: max(100vw, 177.7778vh);
+    height: max(100vh, 56.25vw);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-image: url('../assets/imagens/fundo_3.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    overflow: hidden;
+}
+
+/* FLOR AMARELA CLICÁVEL */
+.amarelo {
+    position: absolute;
+    width: 13.4%;
+    left: 10%;
+    top: 35%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.2s ease;
+}
+
+.amarelo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.amarelo:hover {
+    transform: scale(1.15);
+}
+
+.amarelo:active {
+    transform: scale(0.95);
+}
+
+/* CADERNO RATO */
+.caderno-rato {
+    position: absolute;
+    width: 4.2%;
+    left: 77.6%;
+    top: 56.41%;
+    transform: translate(-50%, -50%);
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.2s ease;
+}
+
+.caderno-rato:hover {
+    transform: translate(-50%, -50%) scale(1.3);
+}
+
+.caderno-rato img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* CADERNO CADEADO */
+.caderno-cadeado {
+    position: absolute;
+    width: 14.5%;
+    max-width: 100%;
+    height: auto;
+    left: 17.9%;
+    top: 17.5%;
+    transform: translate(-50%, -50%);
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.2s ease;
+}
+
+.caderno-cadeado:hover {
+    transform: translate(-50%, -50%) scale(1.3);
+}
+
+.caderno-cadeado img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* AMPLIAÇÃO DOS CADERNOS */
+.overlay,
+.cadernorato-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 400;
+}
+
+/* CADERNO CADEADO AMPLIADO */
+.cadernocadeado-grande-wrapper {
+    position: fixed;
+    width: min(900px, 85vw);
+    max-height: 85vh;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cadernocadeado-grande {
+    display: block;
+    width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+/* NOVO CADERNO DESBLOQUEADO */
+.caderno-desbloqueado-wrapper {
+    position: relative;
+    width: min(900px, 80vw);
+    max-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.caderno-desbloqueado-grande {
+    display: block;
+    width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+}
+
+/* CARTA FECHADA SOBRE O CADERNO */
+.carta-fechada {
+    position: absolute;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    top: 50%;
+    left: 59%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    cursor: pointer;
+}
+
+/* CARTA ABERTA */
+.carta-aberta-wrapper {
+    position: relative;
+    width: min(900px, 85vw);
+    max-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carta-aberta {
+    display: block;
+    width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+/* BOTÃO FECHAR CADERNO CADEADO */
+.botao-fechar {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.9);
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.botao-fechar:hover {
+    background: #be123c;
+    transform: scale(1.08);
+}
+
+.botao-fechar:active {
+    transform: scale(0.92);
+}
+
+/* BOTÃO FECHAR CADERNO DOS RATOS */
+.rato-fechar {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.9);
+    color: #c5a8ed;
+    font-size: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 510;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.rato-fechar:hover {
+    background: #be123c;
+    transform: scale(1.08);
+}
+
+.rato-fechar:active {
+    transform: scale(0.92);
+}
+
+/* CARROSSEL DAS PÁGINAS DO CADERNO */
+.paginas-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 500;
+    padding: 60px;
+}
+
+.carrossel {
+    position: relative;
+    width: min(850px, 80vw);
+    height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.carrossel img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    display: block;
+    margin: 0;
+    padding: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* BOTÕES DE NAVEGAÇÃO */
+.carrossel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.85);
+    color: #c5a8ed;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 2;
+    transition: 0.2s;
+}
+
+.carrossel-btn:hover {
+    background: rgba(100, 75, 130, 0.95);
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carrossel-btn.anterior {
+    left: 15px;
+}
+
+.carrossel-btn.proximo {
+    right: 15px;
+}
+
+/* CONTADOR DE PÁGINAS */
+.contador-paginas {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 15px;
+    background: rgba(20, 20, 20, 0.85);
+    border-radius: 20px;
+    color: white;
+    font-size: 14px;
+    z-index: 2;
+}
+
+/* RESPONSIVIDADE DO CARROSSEL */
+@media (max-width: 600px) {
+    .carrossel {
+        width: 90vw;
+        height: 85vh;
+    }
+
+    .pagina-container {
+        height: 65vh;
+    }
+
+    .carrossel-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+}
+
+/* CADEADO */
+.cadeado-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(420px, 85%);
+    padding: 25px;
+    background: rgba(15, 15, 15, 0.94);
+    border: 2px solid rgba(180, 150, 220, 0.55);
+    border-radius: 12px;
+    text-align: center;
+    color: #c5a8ed;
+    z-index: 150;
+}
+
+.cadeado-container h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    color: #c5a8ed;
+    letter-spacing: 2px;
+}
+
+.cadeado-container p {
+    font-size: 13px;
+    color: #c5a8ed;
+}
+
+/* CONJUNTO DAS ROLDANAS */
+.roldanas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.roldana {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 75px;
+    padding: 8px;
+    background: #292929;
+    border: 2px solid rgba(180, 150, 220, 0.55);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.roldana button {
+    width: 100%;
+    height: 35px;
+    border: none;
+    background: transparent;
+    color: #c5a8ed;
+    font-size: 23px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.roldana button:hover {
+    color: white;
+    transform: scale(1.2);
+}
+
+.numero-roldana {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 65px;
+    background: rgba(15, 15, 20, 0.92);
+    border: 1px solid rgba(180, 150, 220, 0.55);
+    border-radius: 5px;
+    color: #c5a8ed;
+    font-family: 'Courier New', monospace;
+    font-size: 38px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* BOTÃO VERIFICAR */
+.botao-verificar {
+    width: 100%;
+    padding: 13px;
+    background: rgba(15, 15, 20, 0.92);
+    border: 1px solid rgba(180, 150, 220, 0.55);
+    border-radius: 6px;
+    color: #c5a8ed;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-verificar:hover {
+    background: rgba(75, 55, 100, 0.95);
+    transform: scale(1.03);
+}
+
+/* MENSAGEM DO CADEADO */
+#mensagemCadeado {
+    min-height: 20px;
+    margin: 15px 0 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#mensagemCadeado.sucesso {
+    color: #75d68a;
+}
+
+#mensagemCadeado.erro {
+    color: #ed7777;
+}
+
+.cadeado-container.destravado {
+    border-color: #75d68a;
+}
+
+/* INTERFACE DE DIÁLOGO */
+.interface-dialogo {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    pointer-events: none;
+}
+
+/* IMAGEM DA PERSONAGEM */
+.imagem-personagem {
+    position: absolute;
+    right: -15%;
+    bottom: 10;
+    height: 200%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.6));
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* CAIXA DE DIÁLOGO */
+.caixa-dialogo {
+    position: absolute;
+    left: 3%;
+    bottom: 3%;
+    width: 94%;
+    min-height: 160px;
+    padding: 25px 30px;
+    background: rgba(10, 10, 15, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+/* NOME DA PERSONAGEM */
+.nome-personagem {
+    position: absolute;
+    top: -22px;
+    left: 30px;
+    padding: 8px 25px;
+    background: #302c3b;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* TEXTO DA FALA */
+.texto-dialogo {
+    font-size: 19px;
+    line-height: 1.6;
+    margin-top: 5px;
+    max-width: 75%;
+}
+
+/* INDICADOR PARA CONTINUAR */
+.indicador-dialogo {
+    position: absolute;
+    right: 25px;
+    bottom: 15px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    animation: piscarDialogo 1.5s infinite;
+}
+
+@keyframes piscarDialogo {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* OBJETIVOS DO JOGO */
+.objetivos-container {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 350;
+    font-family: Arial, sans-serif;
+}
+
+.objetivo-jogo {
+    position: relative;
+    width: 300px;
+    min-height: 110px;
+    padding: 18px 20px;
+    background: rgba(15, 15, 20, 0.92);
+    border: 1px solid rgba(180, 150, 220, 0.55);
+    border-left: 4px solid #9b7acb;
+    border-radius: 6px;
+    color: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.objetivo-jogo.visivel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.objetivo-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #c5a8ed;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.objetivo-cabecalho button {
+    width: 25px;
+    height: 25px;
+    border: none;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.objetivo-cabecalho button:hover {
+    background: rgba(155, 122, 203, 0.5);
+}
+
+.objetivo-jogo p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #e5e5e5;
+}
+
+.objetivo-jogo.minimizado {
+    display: none;
+}
+
+.objetivo-aba {
+    display: none;
+    width: 125px;
+    padding: 12px 15px;
+    background: rgba(15, 15, 20, 0.92);
+    border: 1px solid rgba(180, 150, 220, 0.55);
+    border-left: 4px solid #9b7acb;
+    border-radius: 5px;
+    color: #c5a8ed;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.objetivo-aba.visivel {
+    display: block;
+}
+
+.objetivo-aba:hover {
+    background: rgba(75, 55, 100, 0.95);
+    transform: translateX(4px);
+}
+
+/* OPÇÕES DE DIÁLOGO */
+.opcoes-dialogo {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    width: 75%;
+    margin-top: 20px;
+}
+
+.opcoes-dialogo button {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(45, 40, 60, 0.95);
+    border: 1px solid rgba(180, 150, 220, 0.55);
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.opcoes-dialogo button:hover {
+    background: rgba(100, 75, 130, 0.95);
+    transform: translateX(5px);
+}
+
+/* IMAGEM DE DESTAQUE DOS DIÁLOGOS */
+.apresentacao-imagem {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 1000;
+}
+
+#imagemDestaque {
+    display: block;
+    max-width: 85vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+    animation: aparecerImagemDestaque 0.3s ease;
+}
+
+#imagemDestaque.carta-lidia-destaque {
+    max-width: 45vw;
+    max-height: 65vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+@keyframes aparecerImagemDestaque {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#fecharImagemDestaque {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.9);
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#fecharImagemDestaque:hover {
+    background: #be123c;
+    transform: scale(1.1);
+}
+
+#fecharImagemDestaque:active {
+    transform: scale(0.9);
+}
+
+/* TELA DE ITEM ADICIONADO */
+.notificacao-item-inventario {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.fundo-notificacao-item {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.90);
+}
+
+.conteudo-notificacao-item {
+    position: relative;
+    width: 450px;
+    max-width: 90%;
+    padding: 30px;
+    background: linear-gradient(145deg, #333333, #171717);
+    border: 1px solid #b69b63;
+    border-radius: 12px;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    color: white;
+    animation: aparecerNotificacao 0.4s ease;
+}
+
+.titulo-notificacao-item {
+    color: #d8bd80;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 0;
+}
+
+.imagem-notificacao-item {
+    width: 250px;
+    height: 250px;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(214, 190, 140, 0.4);
+    border-radius: 10px;
+}
+
+.imagem-notificacao-item img {
+    width: 95%;
+    height: 95%;
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+}
+
+.conteudo-notificacao-item h2 {
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.conteudo-notificacao-item > p:not(.titulo-notificacao-item) {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.conteudo-notificacao-item button {
+    margin-top: 20px;
+    padding: 11px 30px;
+    background: #8b754c;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.conteudo-notificacao-item button:hover {
+    background: #aa9060;
+}
+
+/* VISUALIZAÇÃO DOS OBJETOS */
+.visualizacao-item-inventario {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    z-index: 2001;
+}
+
+.fundo-visualizacao-item {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+}
+
+.conteudo-visualizacao-item {
+    position: relative;
+    width: 480px;
+    max-width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    background: linear-gradient(145deg, #333333, #171717);
+    border: 1px solid #b69b63;
+    border-radius: 12px;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    color: white;
+    animation: aparecerNotificacao 0.4s ease;
+}
+
+.titulo-visualizacao-item {
+    color: #d8bd80;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.imagem-visualizacao-item {
+    width: 100%;
+    min-height: 250px;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(214, 190, 140, 0.3);
+    border-radius: 10px;
+}
+
+.imagem-visualizacao-item img {
+    display: block;
+    max-width: 90%;
+    max-height: 50vh;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.2));
+}
+
+.conteudo-visualizacao-item h2 {
+    margin: 15px 0;
+    color: #e6d5b2;
+    font-size: 23px;
+}
+
+.conteudo-visualizacao-item > p:not(.titulo-visualizacao-item) {
+    color: #bbb;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.fechar-visualizacao-item {
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.fechar-visualizacao-item:hover {
+    color: #d8bd80;
+}
+
+.botao-fechar-objeto {
+    margin-top: 20px;
+    padding: 11px 35px;
+    background: #8b754c;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.botao-fechar-objeto:hover {
+    background: #aa9060;
+}
+
+/* ANIMAÇÕES */
+@keyframes aparecerNotificacao {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+    .conteudo-notificacao-item,
+    .conteudo-visualizacao-item {
+        padding: 22px;
+    }
+
+    .imagem-notificacao-item {
+        width: 200px;
+        height: 200px;
+    }
+
+    .conteudo-notificacao-item h2,
+    .conteudo-visualizacao-item h2 {
+        font-size: 19px;
+    }
+
+    #imagemDestaque.carta-lidia-destaque {
+        max-width: 75vw;
+        max-height: 65vh;
+    }
+}
+
+/* SETA PARA VOLTAR AO CORREDOR */
+.botao-voltar-corredor {
+    position: fixed;
+    top: 50%;
+    right: 25px;
+    transform: translateY(-50%);
+
+    width: 50px;
+    height: 50px;
+
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+
+    font-size: 28px;
+    cursor: pointer;
+
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.botao-voltar-corredor:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-50%) scale(1.1);
+}

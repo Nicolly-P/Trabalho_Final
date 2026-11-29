@@ -2,18 +2,24 @@
 /* =====================================
    SISTEMA DE INVENTÁRIO
    SANTA GLÓRIA
-   ===================================== */
+===================================== */
 
-const CHAVE_INVENTARIO = "inventarioSantaGloria";
+// CHAVE DO INVENTÁRIO NO SISTEMA DE PROGRESSO
+const CHAVE_INVENTARIO = "inventario";
 
-// Recupera os itens guardados anteriormente
+
+/* =====================================
+   RECUPERAR OS ITENS SALVOS
+===================================== */
+
 function carregarItensInventario() {
 
     try {
 
-        const dados = sessionStorage.getItem(CHAVE_INVENTARIO);
+        // Recupera os itens pelo sistema central
+        const dados = lerProgresso(CHAVE_INVENTARIO, []);
 
-        return dados ? JSON.parse(dados) : [];
+        return Array.isArray(dados) ? dados : [];
 
     } catch (erro) {
 
@@ -25,12 +31,26 @@ function carregarItensInventario() {
 
 }
 
+
+// Lista de itens do jogador
 let itensInventario = carregarItensInventario();
 
 
 /* =====================================
+   CONSULTAR ITENS SALVOS
+===================================== */
+
+// Utilizada por outros arquivos, como caderno.js
+function obterItensSalvosInventario() {
+
+    return carregarItensInventario();
+
+}
+
+
+/* =====================================
    ELEMENTOS DO HTML
-   ===================================== */
+===================================== */
 
 const inventarioJogador = document.getElementById("inventarioJogador");
 
@@ -43,13 +63,13 @@ const contadorInventario = document.getElementById("contadorInventario");
 
 /* =====================================
    SALVAR ITENS
-   ===================================== */
+===================================== */
 
 function salvarItensInventario() {
 
-    sessionStorage.setItem(
+    salvarProgresso(
         CHAVE_INVENTARIO,
-        JSON.stringify(itensInventario)
+        itensInventario
     );
 
 }
@@ -57,7 +77,7 @@ function salvarItensInventario() {
 
 /* =====================================
    ADICIONAR UM ITEM
-   ===================================== */
+===================================== */
 
 function adicionarItemInventario(item) {
 
@@ -89,7 +109,7 @@ function adicionarItemInventario(item) {
 
 /* =====================================
    REMOVER UM ITEM
-   ===================================== */
+===================================== */
 
 function removerItemInventario(id) {
 
@@ -106,7 +126,7 @@ function removerItemInventario(id) {
 
 /* =====================================
    MOSTRAR OS ITENS NA TELA
-   ===================================== */
+===================================== */
 
 function renderizarInventario() {
 
@@ -143,8 +163,13 @@ function renderizarInventario() {
         // Ao clicar, mostra a descrição
         botao.addEventListener("click", () => {
 
-            descricaoItemInventario.textContent =
-                item.nome + ": " + (item.descricao || "Nenhuma descrição disponível.");
+            if (descricaoItemInventario) {
+
+                descricaoItemInventario.textContent =
+                    item.nome + ": " +
+                    (item.descricao || "Nenhuma descrição disponível.");
+
+            }
 
         });
 
@@ -185,9 +210,8 @@ function renderizarInventario() {
 /* =====================================
    OCULTAR O INVENTÁRIO QUANDO
    OUTRA INTERFACE ESTIVER ABERTA
-   ===================================== */
+===================================== */
 
-// Interfaces já existentes nas suas cenas
 const interfacesQueOcultamInventario = [
 
     // Diálogos
@@ -231,7 +255,7 @@ function existeInterfaceAberta() {
 
 /* =====================================
    ATUALIZAR VISIBILIDADE
-   ===================================== */
+===================================== */
 
 function atualizarVisibilidadeInventario() {
 
@@ -247,7 +271,7 @@ function atualizarVisibilidadeInventario() {
 /* =====================================
    OBSERVAR ABERTURA E FECHAMENTO
    DAS INTERFACES
-   ===================================== */
+===================================== */
 
 const observadorInventario = new MutationObserver(() => {
 
@@ -255,8 +279,6 @@ const observadorInventario = new MutationObserver(() => {
 
 });
 
-
-// Observa alterações de estilo e classes nas interfaces
 observadorInventario.observe(document.body, {
 
     attributes: true,
@@ -272,7 +294,7 @@ observadorInventario.observe(document.body, {
 
 /* =====================================
    INICIALIZAÇÃO
-   ===================================== */
+===================================== */
 
 renderizarInventario();
 
