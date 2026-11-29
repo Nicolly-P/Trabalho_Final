@@ -700,6 +700,6 @@ window.addEventListener("load", function() {
 
 function voltarCorredor() {
 
-    window.location.href = "corredor2.html";
+    window.location.href = "corredor2_1.html";
 
 }

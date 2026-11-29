@@ -47,13 +47,13 @@ function seguirEmFrente() {
 
 
 /* ==========================================
-   VOLTAR PARA O CORREDOR 1
+   Virar de costas
 ========================================== */
 
 function voltarCorredor() {
 
     marcarCenaVisitada("corredor1");
 
-    window.location.href = "corredor1.html";
+    window.location.href = "corredor2_1.html";
 
 }

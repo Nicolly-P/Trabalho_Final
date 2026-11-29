@@ -272,6 +272,16 @@ function fecharItemAdquirido() {
 
 }
 
+/* ========================================
+   VOLTAR PARA O CORREDOR
+======================================== */
+
+function voltarCorredor() {
+
+    window.location.href = "corredor1.html";
+
+}
+
 
 /* =====================================
    RESTAURAR ELEMENTOS TEMPORÁRIOS

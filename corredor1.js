@@ -39,8 +39,8 @@ function virarDireita() {
 
 function seguirEmFrente() {
 
-    marcarCenaVisitada("corredor2");
+    marcarCenaVisitada("corredor1_zoom");
 
-    window.location.href = "corredor2.html";
+    window.location.href = "corredor1_zoom.html";
 
 }
