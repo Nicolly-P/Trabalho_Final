@@ -1,12 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Santa Glória - História</title>
 
     <link rel="stylesheet" href="../css/historia.css">
     <link rel="stylesheet" href="../css/inventario.css">
+    <link rel="stylesheet" href="../css/carta.css">
 
     <script>
         if (new URLSearchParams(window.location.search).get("fadein") === "1") {
@@ -14,6 +18,7 @@
         }
     </script>
 </head>
+
 <body>
 
     <!-- MÚSICA DE FUNDO -->
@@ -24,26 +29,23 @@
     <!-- CENÁRIO -->
     <div id="cenario">
 
-        <!-- PAINEL NA PORTA -->
         <button type="button" class="quadro-botao" onclick="abrirPainel()">
             <img src="../assets/imagens/painel.png" alt="Painel da porta">
         </button>
 
-        <!-- FLOR NO CHÃO -->
         <img src="../assets/imagens/flor.png"
              class="flor-cenario" alt="Flor no cenário">
 
-        <!-- PAPEL PERTO DA PLANTA -->
         <button type="button" class="papel-botao" onclick="abrirPapel()">
-            <img src="../assets/imagens/papel.png" alt="Anotação">
+            <img src="../assets/imagens/papel_ampli.png" alt="Anotação">
         </button>
 
     </div>
 
-    <!-- OBJETIVOS DO JOGO -->
+
+    <!-- OBJETIVOS -->
     <div class="objetivos-container">
 
-        <!-- OBJETIVO PRINCIPAL -->
         <div class="objetivo-jogo" id="objetivoJogo">
 
             <div class="objetivo-cabecalho">
@@ -57,12 +59,12 @@
 
         </div>
 
-        <!-- ABA PARA REABRIR O OBJETIVO -->
         <div class="objetivo-aba" id="abaObjetivo">
             OBJETIVO +
         </div>
 
     </div>
+
 
     <!-- INTERFACE DE DIÁLOGO -->
     <div id="interfaceDialogo" class="interface-dialogo">
@@ -78,7 +80,9 @@
             </div>
 
         </div>
+
     </div>
+
 
     <!-- PAINEL AMPLIADO -->
     <div class="overlay" id="quadroOverlay">
@@ -89,11 +93,9 @@
                  class="quadro-grande"
                  alt="Painel ampliado">
 
-            <!-- VISOR -->
             <input id="visor" type="text" readonly
                    maxlength="6" aria-label="Senha digitada">
 
-            <!-- BOTÕES NUMÉRICOS -->
             <button type="button" class="numero n1"
                     onclick="digitar('1')" aria-label="1"></button>
 
@@ -126,19 +128,19 @@
 
         </div>
 
-        <!-- FECHAR PAINEL -->
         <button type="button" class="botao-fechar"
                 onclick="fecharPainel()"
                 aria-label="Fechar painel">×</button>
 
     </div>
 
+
     <!-- PAPEL AMPLIADO -->
     <div class="papel-overlay" id="papelOverlay">
 
         <img src="../assets/imagens/papel_ampli.png"
-            class="papel-grande"
-            alt="Anotação ampliada">
+             class="papel-grande"
+             alt="Anotação ampliada">
 
         <button type="button" class="papel-fechar"
                 onclick="fecharPapel()"
@@ -146,46 +148,125 @@
 
     </div>
 
-    <!-- =====================================
-     INVENTÁRIO DA PERSONAGEM
-     ===================================== -->
 
-<div id="inventarioJogador" class="inventario-jogador">
+    <!-- INTERFACE DA CARTA 3D -->
+    <div id="interfaceCarta" class="interface-carta">
 
-    <div class="inventario-cabecalho">
+        <main class="carta-cena">
 
-        <span>INVENTÁRIO</span>
+            <div class="letter-wrapper" id="letterWrapper">
 
-        <span id="contadorInventario">0 itens</span>
+                <!-- ENVELOPE FECHADO -->
+                <div class="closed-envelope" id="closedEnvelope">
 
-    </div>
+                    <img src="../assets/imagens/fechada.png"
+                         alt="Envelope fechado"
+                         draggable="false">
 
-    <div class="inventario-conteudo">
+                </div>
 
-        <div
-            id="listaItensInventario"
-            class="lista-itens-inventario">
-        </div>
+                <!-- CARTA ABERTA -->
+                <div class="open-card" id="openCard">
 
-        <p
-            id="descricaoItemInventario"
-            class="descricao-item-inventario">
+                    <div class="card-face card-front">
 
-            Selecione um item para visualizar sua descrição.
+                        <img src="../assets/imagens/aberta.png"
+                             alt="Frente da carta"
+                             draggable="false">
 
+                    </div>
+
+                    <div class="card-face card-back">
+
+                        <img src="../assets/imagens/verso.png"
+                             alt="Verso da carta"
+                             draggable="false">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOTOGRAFIA -->
+            <div class="photo-wrapper" id="photoWrapper">
+
+                <div class="photo-inner" id="photoInner">
+
+                    <div class="photo-face photo-front">
+
+                        <img src="../assets/imagens/foto1.png"
+                             alt="Frente da fotografia"
+                             draggable="false">
+
+                    </div>
+
+                    <div class="photo-face photo-back">
+
+                        <img src="../assets/imagens/foto2.png"
+                             alt="Verso da fotografia"
+                             draggable="false">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <button type="button"
+                class="fechar-interface-carta"
+                onclick="fecharCartaInventario()"
+                aria-label="Fechar carta">×</button>
+
+        <p class="instrucao-carta">
+            Clique para abrir. Arraste para girar.
         </p>
 
     </div>
 
-</div>
+
+    <!-- INVENTÁRIO -->
+    <div id="inventarioJogador" class="inventario-jogador">
+
+        <div class="inventario-cabecalho">
+
+            <span>INVENTÁRIO</span>
+
+            <span id="contadorInventario">0 itens</span>
+
+        </div>
+
+        <div class="inventario-conteudo">
+
+            <div id="listaItensInventario"
+                 class="lista-itens-inventario">
+            </div>
+
+            <p id="descricaoItemInventario"
+               class="descricao-item-inventario">
+
+                Selecione um item para visualizar sua descrição.
+
+            </p>
+
+        </div>
+
+    </div>
 
 
     <!-- JAVASCRIPT -->
     <script src="../js/sistemas/progresso.js"></script>
     <script src="../js/sistemas/musica.js"></script>
     <script src="../js/sistemas/configuracoes.js"></script>
+
     <script src="../js/historia/objetivos.js"></script>
+
     <script src="../js/sistemas/inventario.js"></script>
+    <script src="../js/sistemas/carta.js"></script>
+
     <script src="../js/historia/painel.js"></script>
     <script src="../js/historia/dialogo1.js"></script>
 

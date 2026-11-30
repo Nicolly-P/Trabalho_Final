@@ -138,9 +138,9 @@
             if (transicaoIniciada) return;
 
             // VERIFICAR SE A CENA JÁ FOI CONCLUÍDA
-            if (lerEstadoCena("cenario096").portaEsquerdaConcluida) {
+            if (lerEstadoCena("quarto096").portaEsquerdaConcluida) {
 
-                window.location.href = "cenario096.html?fadein=1";
+                window.location.href = "quarto096.html?fadein=1";
 
                 return;
 
@@ -156,7 +156,7 @@
             });
 
             // REGISTRAR QUE A TRANSIÇÃO FOI INICIADA
-            salvarEstadoCena("cenario096", {
+            salvarEstadoCena("quarto096", {
 
                 transicaoPortaIniciada: true
 
@@ -176,7 +176,7 @@
             await reproduzirAudio(somPassos);
 
             // REGISTRAR A CONCLUSÃO DA TRANSIÇÃO
-            salvarEstadoCena("cenario096", {
+            salvarEstadoCena("quarto096", {
 
                 portaEsquerdaConcluida: true,
 
@@ -184,10 +184,10 @@
 
             });
 
-            marcarCenaVisitada("cenario096");
+            marcarCenaVisitada("quarto096");
 
             // TERCEIRO: ABRIR A NOVA CENA
-            window.location.href = "cenario096.html?fadein=1";
+            window.location.href = "quarto096.html?fadein=1";
 
         }
 

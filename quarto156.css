@@ -121,93 +121,151 @@ body {
 }
 
 
-/* ==========================================
+/* =====================================
    INTERFACE DE DIÁLOGO
-   ESCONDIDA ATÉ SER UTILIZADA
-========================================== */
+   ===================================== */
 
 .interface-dialogo {
     position: fixed;
-
     inset: 0;
-
-    z-index: 100;
+    z-index: 250;
 
     display: none;
-
-    align-items: flex-end;
-    justify-content: center;
-
-    padding: 30px 5%;
+    pointer-events: none;
 }
+
+/* IMAGEM LATERAL DA PERSONAGEM */
 
 .imagem-personagem {
     position: absolute;
+    right: -15%;
+    bottom: 10;
 
-    left: 8%;
-    bottom: 0;
-
-    max-height: 75%;
-    max-width: 30%;
+    height: 200%;
+    max-width: 100%;
 
     object-fit: contain;
+    object-position: bottom;
+
+    filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.6));
+
+    pointer-events: none;
+    z-index: 2;
 }
+
+/* CAIXA DE DIÁLOGO */
 
 .caixa-dialogo {
-    position: relative;
+    position: absolute;
+    left: 3%;
+    bottom: 3%;
 
-    z-index: 2;
+    width: 94%;
+    min-height: 160px;
 
-    width: 75%;
-    min-height: 150px;
+    padding: 35px 30px 25px;
 
-    padding: 25px;
+    background: rgba(10, 10, 15, 0.94);
 
-    background: rgba(10, 10, 10, 0.94);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
 
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
 
-    border-radius: 10px;
+    pointer-events: auto;
+
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+
+    z-index: 1;
 }
+
+/* NOME DA PERSONAGEM */
 
 .nome-personagem {
-    margin-bottom: 15px;
+    position: absolute;
+    top: -22px;
+    left: 30px;
 
-    color: #d7c2a5;
+    padding: 8px 25px;
+
+    background: #302c3b;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
 
     font-size: 18px;
-
-    letter-spacing: 2px;
+    font-weight: bold;
+    color: white;
 }
+
+/* TEXTO DO DIÁLOGO */
 
 .texto-dialogo {
-    font-size: 16px;
+    color: white;
+    font-size: 17px;
+    line-height: 1.6;
 
-    line-height: 1.7;
+    margin: 0;
 }
 
-.indicador-dialogo {
-    margin-top: 15px;
+/* =====================================
+   OPÇÕES DE ESCOLHA
+   ===================================== */
 
-    text-align: right;
+.opcoes-dialogo {
+    display: none;
 
-    font-size: 11px;
+    flex-direction: column;
+    align-items: flex-start;
 
-    color: #aaa;
+    gap: 12px;
+    margin-top: 22px;
+
+    width: 100%;
 }
 
+.opcoes-dialogo button {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 13px 18px;
+
+    background: rgba(65, 55, 78, 0.85);
+
+    border: 1px solid rgba(210, 190, 230, 0.5);
+    border-radius: 7px;
+
+    color: white;
+    font-size: 15px;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s,
+        transform 0.25s,
+        border-color 0.25s;
+}
+
+.opcoes-dialogo button:hover {
+    background: rgba(110, 85, 135, 0.95);
+
+    border-color: #d8c2ed;
+
+    transform: translateX(8px);
+}
 
 /* ==========================================
    BOTÃO PARA CONTINUAR DIÁLOGO
 ========================================== */
 
 .botao-proximo-inventario {
-    position: fixed;
+    position: flex;
 
     z-index: 110;
 
-    left: 50%;
-    bottom: 25px;
+    left: 100%;
+    bottom: 10px;
 
     transform: translateX(-50%);
 
@@ -502,4 +560,62 @@ html.fade-in-historia body {
     color: #e0d8d0;
 
     line-height: 1.8;
+}
+
+.opcoes-dialogo-quarto {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.opcoes-dialogo-quarto button {
+    padding: 12px 16px;
+    background-color: #38313b;
+    color: white;
+    border: 1px solid #8d7895;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    transition: background-color 0.2s;
+}
+
+.opcoes-dialogo-quarto button:hover {
+    background-color: #594761;
+}
+
+/* =====================================
+   SETA PARA SAIR DO QUARTO
+===================================== */
+
+.seta-sair-quarto {
+    position: fixed;
+    left: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 55px;
+    height: 55px;
+
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+
+    background: rgba(20, 15, 30, 0.65);
+    color: white;
+
+    font-size: 32px;
+
+    cursor: pointer;
+    z-index: 200;
+
+    transition: 
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.seta-sair-quarto:hover {
+    background: rgba(155, 122, 203, 0.85);
+    transform: translateY(-50%) scale(1.1);
 }

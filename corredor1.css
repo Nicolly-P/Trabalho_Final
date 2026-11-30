@@ -1,3 +1,109 @@
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+}
+
+#cenarioCorredor {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ==========================================
+   IMAGEM DE FUNDO
+========================================== */
+
+#imagemCenario {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    top: 0;
+    left: 0;
+}
+
+/* ==========================================
+   NAVEGAÇÃO
+========================================== */
+
+#navegacaoCorredor {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    transition: opacity 0.3s ease;
+}
+
+#navegacaoCorredor.oculta {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.seta {
+    position: absolute;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 65px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: rgba(0, 0, 0, 0.45);
+    color: white;
+
+    font-size: 35px;
+    cursor: pointer;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+.seta:hover {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+/* DIREITA */
+
+.seta-direita {
+    right: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.seta-direita:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* EM FRENTE */
+
+.seta-frente {
+    left: 50%;
+    top: 18%;
+    transform: translateX(-50%);
+}
+
+.seta-frente:hover {
+    transform: translateX(-50%) scale(1.1);
+}
+
 
 * {
     margin: 0;
@@ -32,12 +138,16 @@ body {
     left: 0;
 }
 
-/* BOTÕES DE DIREÇÃO */
+/* SETAS E BOTÃO DE VOLTAR */
 
-.seta {
+.seta,
+.botao-voltar {
     position: absolute;
     z-index: 2;
+    transition: opacity 0.4s, visibility 0.4s;
+}
 
+.seta {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -53,24 +163,13 @@ body {
 
     font-size: 35px;
     cursor: pointer;
-
-    transition: background 0.2s, transform 0.2s;
 }
 
 .seta:hover {
     background: rgba(0, 0, 0, 0.75);
-    transform: scale(1.1);
 }
 
-/* ESQUERDA */
-
-.seta-esquerda {
-    left: 3%;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-/* DIREITA */
+/* POSIÇÕES DAS SETAS */
 
 .seta-direita {
     right: 3%;
@@ -78,29 +177,313 @@ body {
     transform: translateY(-50%);
 }
 
-/* EM FRENTE */
-
 .seta-frente {
     left: 50%;
     top: 18%;
     transform: translateX(-50%);
 }
 
-/* MANTÉM O EFEITO DE CENTRALIZAÇÃO NO HOVER */
+/* BOTÃO VOLTAR */
 
-.seta-esquerda:hover {
-    transform: translateY(-50%) scale(1.1);
+.botao-voltar {
+    left: 3%;
+    bottom: 4%;
+
+    padding: 12px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+
+    background: rgba(0, 0, 0, 0.55);
+    color: white;
+
+    font-size: 18px;
+    cursor: pointer;
 }
 
-.seta-direita:hover {
-    transform: translateY(-50%) scale(1.1);
+.botao-voltar:hover {
+    background: rgba(0, 0, 0, 0.8);
 }
 
-.seta-frente:hover {
-    transform: translateX(-50%) scale(1.1);
+/* ESCONDER NAVEGAÇÃO */
+
+.navegacao-oculta {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
-/* FADE-IN DA TELA DA HISTÓRIA */
-.fade-in-historia body {
-    animation: aparecerHistoria 1.5s ease-in-out both;
+/* =====================================
+   JUMPSCARE
+===================================== */
+
+#overlayJumpscare {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.95);
+    overflow: hidden;
+}
+
+#overlayJumpscare.ativo {
+    display: flex;
+}
+
+#imagemCassandra {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    opacity: 0;
+    transform: scale(0.45);
+
+    animation: zoomCassandra 0.7s ease-out forwards;
+}
+
+@keyframes zoomCassandra {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.45);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* INSTRUÇÃO DO JUMPSCARE */
+
+#instrucaoJumpscare {
+    position: absolute;
+    bottom: 6%;
+
+    color: white;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+
+    text-shadow: 0 0 8px black;
+
+    opacity: 0;
+    animation: aparecerInstrucao 1s ease forwards;
+    animation-delay: 1s;
+}
+
+@keyframes aparecerInstrucao {
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+/* =====================================
+   EFEITO DE TREMOR
+===================================== */
+
+.tremendo {
+    animation: tremerTela 0.12s infinite;
+}
+
+@keyframes tremerTela {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    20% {
+        transform: translate(-5px, 3px);
+    }
+
+    40% {
+        transform: translate(5px, -3px);
+    }
+
+    60% {
+        transform: translate(-4px, -2px);
+    }
+
+    80% {
+        transform: translate(4px, 2px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+
+}
+
+
+/* =====================================
+   INTERFACE DE DIÁLOGO
+===================================== */
+
+.interface-dialogo {
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+
+    display: none;
+    pointer-events: none;
+}
+
+.interface-dialogo.ativo {
+    display: block;
+}
+
+/* IMAGEM LATERAL DA PERSONAGEM */
+
+.imagem-personagem {
+    position: absolute;
+    right: -15%;
+    bottom: -10;
+
+    height: 200%;
+    max-width: 100%;
+
+    object-fit: contain;
+    object-position: bottom;
+
+    filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.6));
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* ESCONDER IMAGEM QUANDO NÃO HOUVER PERSONAGEM */
+
+.imagem-personagem.oculta {
+    display: none;
+}
+
+/* CAIXA DE DIÁLOGO */
+
+.caixa-dialogo {
+    position: absolute;
+    left: 3%;
+    bottom: 3%;
+
+    width: 94%;
+    min-height: 160px;
+
+    padding: 35px 30px 25px;
+
+    background: rgba(10, 10, 15, 0.94);
+
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+
+    color: white;
+
+    pointer-events: auto;
+
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+
+    z-index: 1;
+}
+
+/* NOME DA PERSONAGEM */
+
+.nome-personagem {
+    position: absolute;
+    top: -22px;
+    left: 30px;
+
+    padding: 8px 25px;
+
+    background: #302c3b;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+}
+
+/* TEXTO DO DIÁLOGO */
+
+.texto-dialogo {
+    color: white;
+    font-size: 17px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+/* INDICADOR DE CONTINUAÇÃO */
+
+#indicadorDialogoCorredor {
+    margin-top: 18px;
+
+    text-align: right;
+
+    color: #c5a8ed;
+    font-size: 12px;
+}
+
+/* =====================================
+   OPÇÕES DE ESCOLHA
+===================================== */
+
+.opcoes-dialogo {
+    display: none;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+    margin-top: 22px;
+
+    width: 100%;
+}
+
+.opcoes-dialogo.ativo {
+    display: flex;
+}
+
+.opcoes-dialogo button {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 13px 18px;
+
+    background: rgba(65, 55, 78, 0.85);
+
+    border: 1px solid rgba(210, 190, 230, 0.5);
+    border-radius: 7px;
+
+    color: white;
+    font-size: 15px;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s,
+        transform 0.25s,
+        border-color 0.25s;
+}
+
+.opcoes-dialogo button:hover {
+    background: rgba(110, 85, 135, 0.95);
+
+    border-color: #d8c2ed;
+
+    transform: translateX(8px);
 }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Santa Glória - Porta 156</title>
+
+    <link rel="stylesheet" href="../css/1porta156.css">
+</head>
+
+<body>
+
+    <main class="cenario">
+
+        <!-- FUNDO DA CENA -->
+        <img
+            src="../assets/imagens/corredor/1porta_mao.png"
+            alt="Porta do quarto 156"
+            class="imagem-fundo"
+        >
+
+        <!-- ÁREA CLICÁVEL DA PORTA -->
+        <button
+            id="porta156"
+            class="area-porta"
+            aria-label="Entrar no quarto 156"
+        ></button>
+
+         <!-- VOLTAR AO CORREDOR -->
+        <button
+            class="botao-voltar"
+            onclick="voltarCorredor()"
+            aria-label="Voltar ao corredor"
+        >
+            ↩
+        </button>
+
+    </main>
+
+    
+<!-- TRANSIÇÃO -->
+<div id="transicaoCena"></div>
+
+<!-- ÁUDIOS -->
+<audio id="somPorta" src="../assets/audio/porta.mp3"></audio>
+<audio id="somPassos" src="../assets/audio/passos.mp3"></audio>
+
+<!-- SISTEMAS -->
+<script src="../js/sistemas/progresso.js"></script>
+<script src="../js/sistemas/musica.js"></script>
+<script src="../js/sistemas/configuracoes.js"></script>
+
+<!-- SCRIPT DA CENA -->
+<script src="../js/historia/1porta156.js"></script>
+</body>
+</html>
+
+
+</body>
+
+</html>

@@ -22,17 +22,6 @@
             alt="Corredor do hospital"
         >
 
-        <!-- OPÇÃO DE VIRAR À ESQUERDA -->
-        <button
-            class="seta seta-esquerda"
-            type="button"
-            onclick="virarEsquerda()"
-            aria-label="Virar à esquerda"
-        >
-            ❮
-        </button>
-
-        <!-- OPÇÃO DE VIRAR À DIREITA -->
         <button
             class="seta seta-direita"
             type="button"
@@ -42,7 +31,6 @@
             ❯
         </button>
 
-        <!-- OPÇÃO DE SEGUIR EM FRENTE -->
         <button
             class="seta seta-frente"
             type="button"
@@ -53,24 +41,103 @@
         </button>
 
         <button
-    class="botao-voltar"
-    type="button"
-    onclick="voltarCorredor()"
-    aria-label="Voltar ao corredor anterior"
->
-    ↩ Voltar
-</button>
+            class="botao-voltar"
+            type="button"
+            onclick="voltarCorredor()"
+            aria-label="Voltar ao corredor anterior"
+        >
+            ↩ Voltar
+        </button>
+
+
+        <!-- JUMPSCARE -->
+        <div id="overlayJumpscare">
+
+            <img
+                id="imagemCassandra"
+                src="../assets/imagens/cassandra.png"
+                alt="Cassandra"
+            >
+
+            <div id="instrucaoJumpscare">
+                Pressione ENTER ou ESPAÇO para continuar
+            </div>
+
+        </div>
+
+
+        <!-- INTERFACE DE DIÁLOGO -->
+        <div id="interfaceDialogoCorredor" class="interface-dialogo">
+
+            <!-- IMAGEM LATERAL DA PERSONAGEM -->
+            <img
+                id="imagemPersonagemCorredor"
+                class="imagem-personagem"
+                src=""
+                alt=""
+            >
+
+            <!-- CAIXA DE DIÁLOGO -->
+            <div class="caixa-dialogo">
+
+                <div
+                    id="nomePersonagemCorredor"
+                    class="nome-personagem"
+                ></div>
+
+                <p
+                    id="textoDialogoCorredor"
+                    class="texto-dialogo"
+                ></p>
+
+                <!-- ESCOLHAS DE AMÉLIA -->
+                <div id="escolhasAmelia" class="opcoes-dialogo">
+
+                    <button
+                        type="button"
+                        onclick="escolherPensamento(0)"
+                    >
+                        Pelo visto os quartos estão abertos agora.
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="escolherPensamento(1)"
+                    >
+                        Que mulher apavorante... Pelo menos sei que os quartos estão acessíveis agora.
+                    </button>
+
+                </div>
+
+                <div id="indicadorDialogoCorredor">
+                    ENTER ou ESPAÇO para continuar
+                </div>
+
+            </div>
+
+        </div>
 
     </main>
 
-    <!-- MÚSICA DE FUNDO -->
+
+    <!-- MÚSICA NORMAL DO JOGO -->
     <audio id="musicaFundo" loop>
         <source src="../assets/audio/audio.mp3" type="audio/mpeg">
-        Seu navegador não suporta áudio.
     </audio>
 
+    <!-- ÁUDIO DO JUMPSCARE -->
+    <audio id="audioJumpscare">
+        <source src="../assets/audio/jumpscare.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PASSOS DE LÍDIA -->
+    <audio id="audioPassos">
+        <source src="../assets/audio/passos.mp3" type="audio/mpeg">
+    </audio>
+
+
     <!-- SCRIPTS -->
-     <script src="../js/sistemas/progresso.js"></script>
+    <script src="../js/sistemas/progresso.js"></script>
     <script src="../js/sistemas/musica.js"></script>
     <script src="../js/sistemas/configuracoes.js"></script>
     <script src="../js/historia/corredor2_1.js"></script>

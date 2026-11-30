@@ -21,19 +21,6 @@ function virarEsquerda() {
 
 
 /* ==========================================
-   VIRAR PARA A DIREITA
-========================================== */
-
-function virarDireita() {
-
-    marcarCenaVisitada("paredeDireita2");
-
-    window.location.href = "paredeDireita2.html";
-
-}
-
-
-/* ==========================================
    SEGUIR EM FRENTE
 ========================================== */
 

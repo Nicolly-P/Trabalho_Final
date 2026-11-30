@@ -19,6 +19,18 @@ function seguirEmFrente() {
 
 }
 
+/* ==========================================
+   VIRAR PARA A ESQUERDA
+========================================== */
+
+function virarEsquerda() {
+
+    marcarCenaVisitada("1porta156");
+
+    window.location.href = "1porta156.html";
+
+}
+
 
 /* ==========================================
    Virar de costas

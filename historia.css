@@ -76,9 +76,9 @@ body {
 /* PAPEL PERTO DA PLANTA */
 .papel-botao {
     position: absolute;
-    width: 150px;
-    right: 23%;
-    bottom: 13%;
+    width: 100px;
+    right: 30%;
+    bottom: 30%;
     border: none;
     padding: 0;
     background: transparent;

@@ -7,6 +7,9 @@
 // CHAVE DO INVENTÁRIO NO SISTEMA DE PROGRESSO
 const CHAVE_INVENTARIO = "inventario";
 
+// IDENTIFICAÇÃO DA CARTA INICIAL
+const ID_CARTA_INICIAL = "carta_inicial";
+
 
 /* =====================================
    RECUPERAR OS ITENS SALVOS
@@ -16,7 +19,6 @@ function carregarItensInventario() {
 
     try {
 
-        // Recupera os itens pelo sistema central
         const dados = lerProgresso(CHAVE_INVENTARIO, []);
 
         return Array.isArray(dados) ? dados : [];
@@ -32,7 +34,7 @@ function carregarItensInventario() {
 }
 
 
-// Lista de itens do jogador
+// Lista dos itens do jogador
 let itensInventario = carregarItensInventario();
 
 
@@ -40,7 +42,6 @@ let itensInventario = carregarItensInventario();
    CONSULTAR ITENS SALVOS
 ===================================== */
 
-// Utilizada por outros arquivos, como caderno.js
 function obterItensSalvosInventario() {
 
     return carregarItensInventario();
@@ -89,7 +90,6 @@ function adicionarItemInventario(item) {
 
     }
 
-    // Impede que o mesmo item seja adicionado duas vezes
     const itemJaExiste = itensInventario.some(
         existente => existente.id === item.id
     );
@@ -103,6 +103,30 @@ function adicionarItemInventario(item) {
     salvarItensInventario();
 
     renderizarInventario();
+
+}
+
+
+/* =====================================
+   GARANTIR QUE A CARTA ESTEJA
+   NO INVENTÁRIO DESDE O INÍCIO
+===================================== */
+
+function adicionarCartaInicial() {
+
+    const carta = {
+
+        id: ID_CARTA_INICIAL,
+
+        nome: "Carta misteriosa",
+
+        imagem: "../assets/imagens/fechada.png",
+
+        descricao: "Uma carta recebida por Amélia. Talvez seja importante descobrir o que está escrito nela."
+
+    };
+
+    adicionarItemInventario(carta);
 
 }
 
@@ -136,7 +160,6 @@ function renderizarInventario() {
 
     listaItensInventario.innerHTML = "";
 
-    // Cria um botão para cada item coletado
     itensInventario.forEach(item => {
 
         const botao = document.createElement("button");
@@ -160,9 +183,25 @@ function renderizarInventario() {
 
         botao.appendChild(imagem);
 
-        // Ao clicar, mostra a descrição
+
+        // INTERAÇÃO AO CLICAR NO ITEM
         botao.addEventListener("click", () => {
 
+            // SE FOR A CARTA, ABRIR A INTERAÇÃO 3D
+            if (item.id === ID_CARTA_INICIAL) {
+
+                if (typeof abrirCartaInventario === "function") {
+
+                    abrirCartaInventario();
+
+                }
+
+                return;
+
+            }
+
+
+            // PARA OS OUTROS ITENS, MOSTRAR A DESCRIÇÃO
             if (descricaoItemInventario) {
 
                 descricaoItemInventario.textContent =
@@ -178,7 +217,7 @@ function renderizarInventario() {
     });
 
 
-    // Mantém espaços vazios para os próximos itens
+    // MANTER ESPAÇOS VAZIOS
     const quantidadeEspacos = Math.max(
         6 - itensInventario.length,
         0
@@ -195,7 +234,7 @@ function renderizarInventario() {
     }
 
 
-    // Atualiza o contador
+    // ATUALIZAR CONTADOR
     if (contadorInventario) {
 
         contadorInventario.textContent =
@@ -214,20 +253,24 @@ function renderizarInventario() {
 
 const interfacesQueOcultamInventario = [
 
-    // Diálogos
     "#interfaceDialogo",
 
-    // Cena história
     ".overlay",
+
     ".papel-overlay",
 
-    // Cena porta
+    "#interfaceCarta",
+
     ".zoom-quadro",
+
     ".cadeado-armario",
+
     ".item-adquirido",
+
     ".apresentacao-uniforme"
 
 ];
+
 
 
 function existeInterfaceAberta() {
@@ -241,9 +284,10 @@ function existeInterfaceAberta() {
             const estilo = window.getComputedStyle(elemento);
 
             return (
-                elemento.getClientRects().length > 0 &&
                 estilo.display !== "none" &&
-                estilo.visibility !== "hidden"
+                estilo.visibility !== "hidden" &&
+                Number(estilo.opacity) > 0 &&
+                elemento.getClientRects().length > 0
             );
 
         });
@@ -251,6 +295,7 @@ function existeInterfaceAberta() {
     });
 
 }
+
 
 
 /* =====================================
@@ -270,7 +315,6 @@ function atualizarVisibilidadeInventario() {
 
 /* =====================================
    OBSERVAR ABERTURA E FECHAMENTO
-   DAS INTERFACES
 ===================================== */
 
 const observadorInventario = new MutationObserver(() => {
@@ -296,6 +340,10 @@ observadorInventario.observe(document.body, {
    INICIALIZAÇÃO
 ===================================== */
 
+// ADICIONAR A CARTA AUTOMATICAMENTE
+adicionarCartaInicial();
+
+// ATUALIZAR INVENTÁRIO
 renderizarInventario();
 
 atualizarVisibilidadeInventario();

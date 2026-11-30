@@ -108,7 +108,7 @@ function atualizarObjetosColetados() {
     }
 
     // FLOR AMARELA
-    if (verificarItemInventario("flor_amarela")) {
+    if (verificarItemInventario("arnica")) {
 
         const florAmarela = document.querySelector(".amarelo");
 
@@ -128,7 +128,7 @@ function atualizarObjetosColetados() {
 function coletarFlorAmarela() {
 
     // IMPEDIR COLETA DUPLICADA
-    if (verificarItemInventario("flor_amarela")) {
+    if (verificarItemInventario("arnica")) {
 
         atualizarObjetosColetados();
 
@@ -146,7 +146,7 @@ function coletarFlorAmarela() {
 
     adicionarItemComNotificacao({
 
-        id: "flor_amarela",
+        id: "arnica",
 
         nome: "Planta Arnica",
 

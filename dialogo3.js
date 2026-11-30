@@ -1,4 +1,3 @@
-
 /* ==========================================
    SISTEMA DE DIÁLOGOS - CENÁRIO 3
    COM SALVAMENTO DE PROGRESSO
@@ -80,6 +79,9 @@ let opcaoPendente = null;
 // Indica se o diálogo final já foi iniciado.
 let dialogoFinalizado = false;
 
+// Indica se o diálogo que começa depois que Iara sai já foi iniciado.
+let dialogoPistasIniciado = false;
+
 
 /* ==========================================
    ESCOLHAS DO JOGADOR
@@ -128,6 +130,8 @@ function salvarDialogoCenario3() {
             escolhaAtiva: escolhaAtiva,
 
             dialogoFinalizado: dialogoFinalizado,
+
+            dialogoPistasIniciado: dialogoPistasIniciado,
 
             imagemDaFalaJaTratada: imagemDaFalaJaTratada,
 
@@ -543,7 +547,7 @@ const falas = [
     },
 
     {
-        nome: "Enfermeira",
+            nome: "Enfermeira",
         imagem: "../assets/imagens/Iara.png",
         texto: "Nossa, olha a hora! Preciso ir para meu intervalo.."
     },
@@ -733,6 +737,8 @@ function iniciarDialogoPersonalizado(novasFalas) {
         interfaceDialogo.style.display = "block";
 
     }
+
+    dialogoFinalizado = false;
 
     pilhaDialogos.push({
 
@@ -1112,7 +1118,7 @@ function finalizarDialogo() {
 
     imagemDestaque.classList.remove("carta-lidia-destaque");
 
-    acaoAposImagem = null;
+        acaoAposImagem = null;
 
     acaoAposNotificacao = null;
 
@@ -1124,81 +1130,55 @@ function finalizarDialogo() {
 
     atualizarSalvamentoDialogo();
 
+    // Se este já é o fim do diálogo de pistas,
+    // não reproduzir os passos novamente.
+    if (dialogoPistasIniciado) {
+        atualizarSalvamentoDialogo();
+        return;
+    }
+
     // VERIFICAR CONFIGURAÇÕES DE ÁUDIO
     const efeitosAtivos =
         localStorage.getItem("efeitosAtivos") !== "false";
 
-    if (!efeitosAtivos) return;
-
-
-    // REPRODUZIR ÁUDIO E AGUARDAR SEU TÉRMINO
-    function reproduzirAudio(caminho, aoTerminar) {
-
-        const som = new Audio(caminho);
-
-        som.preload = "auto";
-
-        som.volume = 1;
-
-        let audioFinalizado = false;
-
-        function finalizarAudio() {
-
-            if (audioFinalizado) return;
-
-            audioFinalizado = true;
-
-            som.removeEventListener("ended", finalizarAudio);
-
-            som.removeEventListener("error", finalizarAudio);
-
-            aoTerminar();
-
-        }
-
-        som.addEventListener("ended", finalizarAudio);
-
-        som.addEventListener("error", function() {
-
-            console.error(
-                "Erro ao reproduzir áudio:",
-                caminho,
-                som.error
-            );
-
-            finalizarAudio();
-
-        }, { once: true });
-
-        som.play().catch(function(erro) {
-
-            console.error("Erro ao iniciar áudio:", erro);
-
-            finalizarAudio();
-
-        });
-
+    // Se os efeitos estiverem desligados, iniciar o próximo diálogo
+    // imediatamente, sem esperar pelo áudio.
+    if (!efeitosAtivos) {
+        iniciarDialogoPistas();
+        return;
     }
 
+    // REPRODUZIR OS PASSOS DE IARA E, QUANDO TERMINAREM,
+    // INICIAR IMEDIATAMENTE O DIÁLOGO DE LÍDIA.
+    const somPassosIara = new Audio("../assets/audio/passos.mp3");
 
-    // PRIMEIRO: PASSOS
-    reproduzirAudio(
+    somPassosIara.preload = "auto";
+    somPassosIara.volume = 1;
 
-        "../assets/audio/passos.mp3",
+    let audioFinalizado = false;
 
-        function() {
+    function finalizarPassosIara() {
 
-            // SEGUNDO: PORTA
-            reproduzirAudio(
-                "../assets/audio/porta.mp3",
-                function() {
-                    // Fim da sequência de áudio.
-                }
-            );
+        if (audioFinalizado) return;
 
-        }
+        audioFinalizado = true;
 
-    );
+        somPassosIara.removeEventListener("ended", finalizarPassosIara);
+        somPassosIara.removeEventListener("error", finalizarPassosIara);
+
+        iniciarDialogoPistas();
+    }
+
+    somPassosIara.addEventListener("ended", finalizarPassosIara);
+    somPassosIara.addEventListener("error", finalizarPassosIara);
+
+    somPassosIara.play().catch(function(erro) {
+
+        console.error("Erro ao reproduzir os passos de Iara:", erro);
+
+        finalizarPassosIara();
+
+    });
 
 }
 
@@ -1287,23 +1267,26 @@ document.addEventListener("keydown", function(event) {
 
 
 /* ==========================================
-   DIÁLOGO APÓS ENCONTRAR TODAS AS PISTAS
+   DIÁLOGO QUE COMEÇA APÓS IARA SAIR DA SALA
 ========================================== */
 
 function iniciarDialogoPistas() {
+
+    // Impedir que esta conversa seja iniciada mais de uma vez.
+    if (dialogoPistasIniciado) return;
 
     const falasPistas = [
 
         {
             nome: "Lidia",
-            imagem: "../assets/imagens/Iara.png",
+            imagem: "../assets/imagens/lidia.png",
             texto: "Ei? Você! Entrega isso aqui pra Dorothy."
         },
 
         {
             imagemDestaque: "../assets/imagens/cartalidia.png",
             nome: "Lidia",
-            imagem: "../assets/imagens/Iara.png",
+            imagem: "../assets/imagens/lidia.png",
             texto: "A Iara foi embora e eu tô sem tempo, aquela louca do quarto 096 fugiu de novo!"
         },
 
@@ -1315,128 +1298,19 @@ function iniciarDialogoPistas() {
 
     ];
 
-
-    // EVITAR INICIAR O MESMO DIÁLOGO NOVAMENTE
-    const estadoSalvo = obterDialogoSalvoCenario3();
-
-    if (
-        estadoSalvo.dialogoFinalizado ||
-        (
-            estadoSalvo.pilhaDialogos &&
-            estadoSalvo.pilhaDialogos.length > 0
-        )
-    ) {
-
-        return;
-
-    }
-
-
-    // OCULTAR O DIÁLOGO ATUAL
-    interfaceDialogo.style.display = "none";
+    // Marcar o diálogo como iniciado antes de exibi-lo,
+    // para evitar que seja repetido caso a página seja atualizada.
+    dialogoPistasIniciado = true;
+    dialogoFinalizado = false;
 
     dialogoAtivo = false;
+    escolhaAtiva = false;
+    pilhaDialogos = [];
 
     atualizarSalvamentoDialogo();
 
-
-    // VERIFICAR CONFIGURAÇÕES DE ÁUDIO
-    const efeitosAtivos =
-        localStorage.getItem("efeitosAtivos") !== "false";
-
-
-    // INICIAR DIÁLOGO COM LIDIA
-    function iniciarDialogoLidia() {
-
-        iniciarDialogoPersonalizado(falasPistas);
-
-    }
-
-
-    if (!efeitosAtivos) {
-
-        iniciarDialogoLidia();
-
-        return;
-
-    }
-
-
-    // REPRODUZIR ÁUDIO E AGUARDAR SEU TÉRMINO
-    function reproduzirAudio(caminho, aoTerminar) {
-
-        const som = new Audio(caminho);
-
-        som.preload = "auto";
-
-        som.volume = 1;
-
-        let audioFinalizado = false;
-
-        function finalizarAudio() {
-
-            if (audioFinalizado) return;
-
-            audioFinalizado = true;
-
-            som.removeEventListener("ended", finalizarAudio);
-
-            som.removeEventListener("error", finalizarAudio);
-
-            aoTerminar();
-
-        }
-
-        som.addEventListener("ended", finalizarAudio);
-
-        som.addEventListener("error", function() {
-
-            console.error(
-                "Erro ao reproduzir áudio:",
-                caminho,
-                som.error
-            );
-
-            finalizarAudio();
-
-        }, { once: true });
-
-        som.play().catch(function(erro) {
-
-            console.error(
-                "Erro ao iniciar áudio:",
-                caminho,
-                erro
-            );
-
-            finalizarAudio();
-
-        });
-
-    }
-
-
-    reproduzirAudio(
-
-        "../assets/audio/porta.mp3",
-
-        function() {
-
-            reproduzirAudio(
-
-                "../assets/audio/passos.mp3",
-
-                function() {
-
-                    iniciarDialogoLidia();
-
-                }
-
-            );
-
-        }
-
-    );
+    // O áudio de passos já terminou. Começar as falas imediatamente.
+    iniciarDialogoPersonalizado(falasPistas);
 
 }
 
@@ -1462,7 +1336,6 @@ function restaurarDialogoCenario3() {
 
     }
 
-
     // SE NÃO EXISTE PROGRESSO, COMEÇAR NORMALMENTE
     if (
         !estado.pilhaDialogos ||
@@ -1474,7 +1347,6 @@ function restaurarDialogoCenario3() {
         return;
 
     }
-
 
     // RESTAURAR A PILHA DE DIÁLOGOS
     pilhaDialogos = estado.pilhaDialogos;
@@ -1489,10 +1361,11 @@ function restaurarDialogoCenario3() {
 
     }
 
-
     dialogoAtivo = estado.dialogoAtivo !== false;
 
     dialogoFinalizado = false;
+
+    dialogoPistasIniciado = estado.dialogoPistasIniciado || false;
 
     imagemDaFalaJaTratada =
         estado.imagemDaFalaJaTratada || false;
@@ -1500,7 +1373,6 @@ function restaurarDialogoCenario3() {
     ramificacaoPendente = estado.ramificacaoPendente || null;
 
     opcaoPendente = estado.opcaoPendente || null;
-
 
     // ELEMENTOS TEMPORÁRIOS DEVEM COMEÇAR FECHADOS
     apresentacaoImagem.style.display = "none";
@@ -1527,7 +1399,6 @@ function restaurarDialogoCenario3() {
         visualizacao.style.display = "none";
     }
 
-
     // SE NÃO HÁ DIÁLOGO ATIVO, MANTER A INTERFACE FECHADA
     if (!dialogoAtivo) {
 
@@ -1537,11 +1408,9 @@ function restaurarDialogoCenario3() {
 
     }
 
-
     interfaceDialogo.style.display = "block";
 
     imagemPersonagem.style.display = "none";
-
 
     const dialogoAtual = obterDialogoAtual();
 
@@ -1553,7 +1422,6 @@ function restaurarDialogoCenario3() {
 
     }
 
-
     // SE HAVIA UMA OPÇÃO ESCOLHIDA, CONTINUAR A CONSEQUÊNCIA
     if (opcaoPendente) {
 
@@ -1563,10 +1431,7 @@ function restaurarDialogoCenario3() {
 
     }
 
-
-    // SE HAVIA UMA IMAGEM DE RAMIFICAÇÃO ABERTA,
-    // NÃO ABRIR A IMAGEM NOVAMENTE.
-    // CONTINUAR COM A RAMIFICAÇÃO PENDENTE.
+    // SE HAVIA UMA RAMIFICAÇÃO PENDENTE, CONTINUAR.
     if (ramificacaoPendente) {
 
         const falasPendentes = ramificacaoPendente;
@@ -1578,7 +1443,6 @@ function restaurarDialogoCenario3() {
         return;
 
     }
-
 
     // RESTAURAR A FALA ATUAL E SUAS OPÇÕES
     escolhaAtiva = false;

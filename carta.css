@@ -1,0 +1,496 @@
+
+/* =====================================
+   INTERFACE DA CARTA
+   SANTA GLÓRIA
+===================================== */
+
+.interface-carta {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.96);
+
+    overflow: hidden;
+    touch-action: none;
+}
+
+.carta-cena {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    perspective: 1800px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* =====================================
+   CARTA PRINCIPAL
+===================================== */
+
+.letter-wrapper {
+    position: relative;
+
+    width: min(98vw, 720px);
+    height: min(94vh, 920px);
+
+    transform-style: preserve-3d;
+
+    cursor: pointer;
+    will-change: transform;
+
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+
+    z-index: 10;
+
+    touch-action: none;
+}
+
+.letter-wrapper.opened-state {
+    cursor: grab;
+}
+
+.letter-wrapper.dragging {
+    cursor: grabbing;
+    transition: none;
+}
+
+.letter-wrapper.zoomed {
+    z-index: 45;
+}
+
+
+/* =====================================
+   ENVELOPE FECHADO
+===================================== */
+
+.closed-envelope {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 20;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.5s ease;
+}
+
+.closed-envelope img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+    filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.92));
+}
+
+.closed-envelope.zooming {
+    transform: scale(1.1);
+}
+
+.closed-envelope.opened {
+    transform: scale(1.18) rotateX(15deg);
+
+    opacity: 0;
+
+    pointer-events: none;
+    visibility: hidden;
+}
+
+
+/* =====================================
+   CARTA ABERTA
+===================================== */
+
+.open-card {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+
+    opacity: 0;
+
+    transform: scale(0.9) rotateX(0deg) rotateY(0deg);
+
+    pointer-events: none;
+
+    z-index: 5;
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.open-card.visible {
+    opacity: 1;
+
+    transform: scale(1) rotateX(0deg) rotateY(0deg);
+
+    pointer-events: auto;
+
+    z-index: 15;
+}
+
+.letter-wrapper.dragging .open-card {
+    transition: none;
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-face img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.95));
+}
+
+.card-front {
+    transform: rotateY(0deg) translateZ(1px);
+}
+
+.card-back {
+    transform: rotateY(180deg) translateZ(1px);
+}
+
+
+/* =====================================
+   FOTOGRAFIA
+===================================== */
+
+.photo-wrapper {
+    position: absolute;
+
+    width: min(64vw, 390px);
+    height: min(50vh, 500px);
+
+    transform-style: preserve-3d;
+
+    opacity: 0;
+    pointer-events: none;
+
+    cursor: grab;
+
+    z-index: 30;
+
+    transform:
+        translate3d(0px, 15px, 10px)
+        scale(0.45)
+        rotateZ(-4deg);
+
+    transition:
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease;
+
+    touch-action: none;
+}
+
+.photo-wrapper.emerged {
+    opacity: 1;
+    pointer-events: auto;
+
+    transform:
+        translate3d(min(22vw, 185px), min(-19vh, -155px), 90px)
+        scale(1)
+        rotateZ(7deg);
+}
+
+.photo-wrapper.zoomed {
+    z-index: 50;
+
+    transform:
+        translate3d(0px, 0px, 160px)
+        scale(1.65)
+        rotateZ(0deg);
+}
+
+.photo-wrapper.dragging {
+    cursor: grabbing;
+    transition: none;
+}
+
+.photo-inner {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-wrapper.dragging .photo-inner {
+    transition: none;
+}
+
+.photo-face {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.photo-face img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+    filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.92));
+}
+
+.photo-front {
+    transform: rotateY(0deg) translateZ(1px);
+}
+
+.photo-back {
+    transform: rotateY(180deg) translateZ(1px);
+}
+
+
+/* =====================================
+   BOTÃO FECHAR
+===================================== */
+
+.fechar-interface-carta {
+    position: absolute;
+
+    top: 22px;
+    right: 28px;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    color: white;
+
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    z-index: 100;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.fechar-interface-carta:hover {
+    background: rgba(120, 90, 150, 0.8);
+    transform: scale(1.08);
+}
+
+
+/* =====================================
+   INSTRUÇÃO
+===================================== */
+
+.instrucao-carta {
+    position: absolute;
+
+    bottom: 20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: rgba(255, 255, 255, 0.75);
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+
+    text-align: center;
+
+    z-index: 100;
+
+    pointer-events: none;
+}
+
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .letter-wrapper {
+        width: 98vw;
+        height: 92vh;
+    }
+
+    .photo-wrapper {
+        width: 64vw;
+        height: 44vh;
+    }
+
+    .photo-wrapper.emerged {
+        transform:
+            translate3d(17vw, -22vh, 80px)
+            scale(1)
+            rotateZ(6deg);
+    }
+
+    .photo-wrapper.zoomed {
+        transform:
+            translate3d(0px, 0px, 140px)
+            scale(1.48)
+            rotateZ(0deg);
+    }
+
+    .fechar-interface-carta {
+        top: 12px;
+        right: 12px;
+    }
+
+    .instrucao-carta {
+        bottom: 12px;
+        width: 90%;
+    }
+
+}
+
+
+/* =====================================
+   CORREÇÕES DE CAMADAS E CLIQUES
+===================================== */
+
+/* INVENTÁRIO */
+
+.inventario-jogador {
+    position: fixed;
+    z-index: 100;
+}
+
+.inventario-jogador[hidden] {
+    display: none !important;
+}
+
+.item-inventario {
+    position: relative;
+    z-index: 101;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+
+/* INTERFACE DA CARTA */
+
+.interface-carta {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.96);
+    perspective: 1800px;
+}
+
+.carta-cena {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fechar-interface-carta {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 1100;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.instrucao-carta {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+
+    z-index: 1100;
+
+    color: white;
+    text-align: center;
+    font-size: 14px;
+
+    pointer-events: none;
+}
+
+
+/* GARANTIR QUE O DIÁLOGO FIQUE ACIMA DO INVENTÁRIO */
+
+.interface-dialogo {
+    z-index: 500;
+}

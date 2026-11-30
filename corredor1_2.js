@@ -15,7 +15,7 @@ function virarDireita() {
 
     marcarCenaVisitada("paredeDireita096");
 
-    window.location.href = "paredeDireita096.html";
+    window.location.href = "paredeDireita96.html";
 
 }
 

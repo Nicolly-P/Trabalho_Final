@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -15,56 +14,112 @@
 
     <main id="cenarioCorredor">
 
-        <!-- IMAGEM DE FUNDO -->
+        <!-- IMAGEM DO CORREDOR -->
         <img
             id="imagemCenario"
             src="../assets/imagens/corredor/corredor1_maoDuplo.png"
             alt="Corredor do hospital"
         >
 
-        <!-- OPÇÃO DE VIRAR À ESQUERDA -->
-        <button
-            class="seta seta-esquerda"
-            type="button"
-            onclick="virarEsquerda()"
-            aria-label="Virar à esquerda"
-        >
-            ❮
-        </button>
+        <!-- NAVEGAÇÃO -->
+        <div id="navegacaoCorredor">
 
-        <!-- OPÇÃO DE VIRAR À DIREITA -->
-        <button
-            class="seta seta-direita"
-            type="button"
-            onclick="virarDireita()"
-            aria-label="Virar à direita"
-        >
-            ❯
-        </button>
+            <button
+                class="seta seta-direita"
+                type="button"
+                onclick="virarDireita()"
+                aria-label="Virar à direita"
+            >
+                ❯
+            </button>
 
-        <!-- OPÇÃO DE SEGUIR EM FRENTE -->
-        <button
-            class="seta seta-frente"
-            type="button"
-            onclick="seguirEmFrente()"
-            aria-label="Seguir em frente"
-        >
-            ▲
-        </button>
+            <button
+                class="seta seta-frente"
+                type="button"
+                onclick="seguirEmFrente()"
+                aria-label="Seguir em frente"
+            >
+                ▲
+            </button>
+
+        </div>
+
+        <!-- JUMPSCARE DA DINALVA -->
+        <div id="overlayJumpscare">
+
+            <img
+                id="imagemDinalvaJumpscare"
+                src="../assets/imagens/dinalva.png"
+                alt="Dinalva"
+            >
+
+            <div id="instrucaoJumpscare">
+                Pressione ENTER ou ESPAÇO para continuar
+            </div>
+
+        </div>
+
+        <!-- INTERFACE DE DIÁLOGO -->
+        <div id="interfaceDialogoCorredor">
+
+            <img
+                id="imagemPersonagemCorredor"
+                src=""
+                alt=""
+            >
+
+            <div class="caixa-dialogo">
+
+                <div
+                    id="nomePersonagemCorredor"
+                    class="nome-personagem"
+                ></div>
+
+                <p
+                    id="textoDialogoCorredor"
+                    class="texto-dialogo"
+                ></p>
+
+                <!-- ESCOLHAS DA AMÉLIA -->
+                <div id="escolhasDinalva" class="opcoes-dialogo">
+
+                    <button type="button" onclick="escolherRespostaDinalva(0)">
+                        A Cassandra fugiu! Estou procurando ela.
+                    </button>
+
+                    <button type="button" onclick="escolherRespostaDinalva(1)">
+                        Lidia pediu ajuda para procurar Cassandra.
+                    </button>
+
+                </div>
+
+                <div id="indicadorDialogoCorredor">
+                    ENTER ou ESPAÇO para continuar
+                </div>
+
+            </div>
+
+        </div>
 
     </main>
 
-    <!-- MÚSICA DE FUNDO -->
+    <!-- ÁUDIOS -->
     <audio id="musicaFundo" loop>
         <source src="../assets/audio/audio.mp3" type="audio/mpeg">
-        Seu navegador não suporta áudio.
     </audio>
 
-    <!-- SCRIPTS -->
-     <script src="../js/sistemas/progresso.js"></script>
+    <audio id="audioJumpscare">
+        <source src="../assets/audio/jumpscare.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SISTEMAS -->
+    <script src="../js/sistemas/progresso.js"></script>
     <script src="../js/sistemas/musica.js"></script>
     <script src="../js/sistemas/configuracoes.js"></script>
+
+    <!-- SCRIPT DA CENA -->
     <script src="../js/historia/corredor1.js"></script>
 
 </body>
+
 </html>

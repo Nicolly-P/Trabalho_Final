@@ -142,13 +142,54 @@ function limpar() {
 
 
 /* ==========================================
-   ABRIR PAPEL
+   VERIFICAR SE O PAPEL JÁ FOI RECOLHIDO
+========================================== */
+
+function papelJaFoiRecolhido() {
+
+    const itens = obterItensSalvosInventario();
+
+    return itens.some(item => item.id === "papel_ampli");
+
+}
+
+
+/* ==========================================
+   ABRIR PAPEL E ADICIONAR AO INVENTÁRIO
 ========================================== */
 
 function abrirPapel() {
 
     const overlay = document.getElementById("papelOverlay");
 
+    // VERIFICAR SE O PAPEL JÁ ESTÁ NO INVENTÁRIO
+    if (!papelJaFoiRecolhido()) {
+
+        // ADICIONAR A ANOTAÇÃO AO INVENTÁRIO
+        adicionarItemInventario({
+
+            id: "papel_ampli",
+
+            nome: "Anotação",
+
+            imagem: "../assets/imagens/papel_ampli.png",
+
+            descricao: "Uma anotação encontrada próxima à planta. Talvez contenha informações importantes."
+
+        });
+
+        // ESCONDER O PAPEL DO CENÁRIO
+        const botaoPapel = document.querySelector(".papel-botao");
+
+        if (botaoPapel) {
+
+            botaoPapel.style.display = "none";
+
+        }
+
+    }
+
+    // ABRIR A IMAGEM AMPLIADA
     if (overlay) {
 
         overlay.style.display = "flex";
@@ -169,6 +210,24 @@ function fecharPapel() {
     if (overlay) {
 
         overlay.style.display = "none";
+
+    }
+
+}
+
+
+/* ==========================================
+   RESTAURAR ESTADO DO PAPEL
+========================================== */
+
+function restaurarPapel() {
+
+    const botaoPapel = document.querySelector(".papel-botao");
+
+    // SE JÁ FOI RECOLHIDO, NÃO MOSTRAR NOVAMENTE NO CENÁRIO
+    if (botaoPapel && papelJaFoiRecolhido()) {
+
+        botaoPapel.style.display = "none";
 
     }
 
@@ -213,6 +272,9 @@ function restaurarPainel() {
         }
 
     }
+
+    // RESTAURAR O ESTADO DO PAPEL
+    restaurarPapel();
 
 }
 

@@ -61,19 +61,35 @@
 
         <div class="caixa-dialogo">
 
-            <div class="nome-personagem">
-                Personagem
-            </div>
+            <div class="nome-personagem">Personagem</div>
+<div class="texto-dialogo"></div>
 
-            <div class="texto-dialogo" id="textoPensamento"></div>
+<div class="indicador-dialogo">
+    Clique ou pressione ENTER para continuar ▼
+</div>
 
-            <div class="indicador-dialogo">
-                Clique ou pressione ENTER para continuar ▼
-            </div>
+<div id="opcoesDialogoQuarto" class="opcoes-dialogo-quarto"></div>
 
         </div>
 
     </div>
+
+
+    <!-- =====================================
+     SETA PARA SAIR DO QUARTO
+====================================== -->
+
+<button
+    type="button"
+    id="setaSairQuarto"
+    class="seta-sair-quarto"
+    aria-label="Voltar para o corredor"
+    title="Voltar para o corredor"
+    style="display: none;">
+
+    ➜
+
+</button>
 
 
     <!-- =====================================
@@ -213,11 +229,11 @@
     <!-- =====================================
          JAVASCRIPT
     ====================================== -->
-
-    <script src="../js/sistemas/musica.js"></script>
-    <script src="../js/sistemas/configuracoes.js"></script>
-    <script src="../js/sistemas/inventario.js"></script>
-    <script src="../js/historia/quarto156.js"></script>
+<script src="../js/sistemas/progresso.js"></script>
+<script src="../js/sistemas/musica.js"></script>
+<script src="../js/sistemas/configuracoes.js"></script>
+<script src="../js/sistemas/inventario.js"></script>
+<script src="../js/historia/quarto156.js"></script>
 
 </body>
 </html>

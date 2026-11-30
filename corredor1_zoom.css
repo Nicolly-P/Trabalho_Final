@@ -70,6 +70,14 @@ body {
     transform: translateX(-50%);
 }
 
+/* ESQUERDA */
+
+.seta-esquerda {
+    left: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
 /* MANTÉM O EFEITO DE CENTRALIZAÇÃO NO HOVER */
 
 .seta-esquerda:hover {
