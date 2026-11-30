@@ -28,7 +28,7 @@ As seguintes tecnologias foram utilizadas no desenvolvimento:
 - [x] Adicionar itens ao inventário.
 - [x] Interação com objetos do ambiente.
 - [x] Diálogo com escolhas.
-- [x] Quarta funcionalidade.
+- [x] Exploração livre de ambiente.
 
 ## 🖥️ Demonstração
 
