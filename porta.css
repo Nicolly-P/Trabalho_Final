@@ -1,6 +1,8 @@
+
 /* =====================================
    CONFIGURAÇÕES GERAIS
-   ===================================== */
+===================================== */
+
 * {
     box-sizing: border-box;
 }
@@ -13,49 +15,62 @@ body {
     font-family: Arial, sans-serif;
 }
 
+
 /* =====================================
    CENÁRIO PRINCIPAL
-   ===================================== */
+===================================== */
+
 #cenarioPorta {
     position: relative;
     width: 100vw;
     height: 100vh;
     margin: 0;
+
     background-image: url('../assets/imagens/cen1.png');
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
+
     overflow: hidden;
 }
 
+
 /* =====================================
    ELEMENTOS CLICÁVEIS
-   ===================================== */
+===================================== */
+
 .elemento-clicavel {
     position: absolute;
     inset: 0;
+
     width: 100%;
     height: 100%;
+
     padding: 0;
     border: none;
     background: transparent;
+
     cursor: pointer;
     z-index: 10;
 }
 
-/* IMAGENS DOS ELEMENTOS */
 .elemento-clicavel img {
     display: block;
+
     width: 100%;
     height: 100%;
+
     object-fit: fill;
     pointer-events: none;
+
     transition: filter 0.2s ease;
 }
 
+
 /* =====================================
-   QUADRO DE AVISOS
-   ===================================== */
+   QUADRO
+===================================== */
+
 .quadro {
     clip-path: polygon(
         35% 20%,
@@ -65,14 +80,15 @@ body {
     );
 }
 
-/* EFEITO AO PASSAR O MOUSE */
 .quadro:hover img {
     filter: brightness(1.25);
 }
 
+
 /* =====================================
    ARMÁRIOS
-   ===================================== */
+===================================== */
+
 .armarios {
     clip-path: polygon(
         4.1% 6.3%,
@@ -83,66 +99,118 @@ body {
     );
 }
 
-/* EFEITO AO PASSAR O MOUSE */
 .armarios:hover img {
     filter: brightness(1.25);
 }
 
+
 /* =====================================
-   ZOOM DO QUADRO
-   ===================================== */
-.zoom-quadro {
-    display: none;
+   BAÚ CLICÁVEL
+===================================== */
+
+.elemento-clicavel.bau {
     position: absolute;
-    inset: 0;
+
+    left: 95%;
+    top: 95%;
+
+    width: 20%;
+    height: 35%;
+
+    inset: auto;
+
+    z-index: 15;
+
+    overflow: hidden;
+
+    clip-path: none;
+}
+
+.elemento-clicavel.bau img {
     width: 100%;
     height: 100%;
+
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.elemento-clicavel.bau:hover img {
+    filter: brightness(1.2);
+}
+
+
+/* =====================================
+   ZOOM DO QUADRO
+===================================== */
+
+.zoom-quadro {
+    display: none;
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
     z-index: 100;
 }
 
-/* FUNDO ESCURECIDO */
 .fundo-zoom {
     position: absolute;
     inset: 0;
+
     background: rgba(0, 0, 0, 0.65);
 }
 
-/* CONTEÚDO AMPLIADO */
 .conteudo-zoom {
     position: absolute;
+
     top: 50%;
     left: 50%;
+
     transform: translate(-50%, -50%);
+
     width: auto;
     height: auto;
+
     max-width: 85%;
     max-height: 85%;
+
     display: flex;
+
     align-items: center;
     justify-content: center;
 }
 
 .conteudo-zoom img {
     display: block;
+
     width: auto;
     height: auto;
+
     max-width: 85vw;
     max-height: 85vh;
+
     object-fit: contain;
 }
 
-/* BOTÃO FECHAR */
 .fechar-zoom {
     position: absolute;
+
     top: -35px;
     right: -35px;
+
     width: 35px;
     height: 35px;
+
     border: none;
     border-radius: 50%;
+
     background: #222;
     color: white;
+
     font-size: 25px;
+
     cursor: pointer;
     z-index: 2;
 }
@@ -151,31 +219,26 @@ body {
     background: #555;
 }
 
+
 /* =====================================
-   PRANCHETA NO CENÁRIO
-   ===================================== */
+   PRANCHETA
+===================================== */
 
 .elemento-clicavel.prancheta {
     position: absolute;
 
-    /* POSIÇÃO */
     left: 74%;
     top: 45%;
 
-    /* TAMANHO */
     width: 15%;
     height: 20%;
 
-    /* INCLINAÇÃO */
     transform: perspective(700px) rotateX(47deg) rotateZ(-30deg);
     transform-origin: center bottom;
 
     z-index: 12;
-
     overflow: visible;
 }
-
-/* IMAGEM DA PRANCHETA */
 
 .elemento-clicavel.prancheta img {
     width: 100%;
@@ -189,15 +252,14 @@ body {
     transition: filter 0.2s ease;
 }
 
-/* EFEITO AO PASSAR O MOUSE */
-
 .elemento-clicavel.prancheta:hover img {
     filter: brightness(1.2);
 }
 
+
 /* =====================================
-   CADEADO NUMÉRICO DO ARMÁRIO
-   ===================================== */
+   CADEADO DO ARMÁRIO
+===================================== */
 
 .cadeado-armario {
     display: none;
@@ -211,16 +273,12 @@ body {
     z-index: 200;
 }
 
-/* FUNDO ESCURECIDO */
-
 .fundo-cadeado {
     position: absolute;
     inset: 0;
 
     background: rgba(0, 0, 0, 0.75);
 }
-
-/* PAINEL DO CADEADO */
 
 .conteudo-cadeado {
     position: absolute;
@@ -255,8 +313,6 @@ body {
     color: #ccc;
 }
 
-/* BOTÃO FECHAR */
-
 .fechar-cadeado {
     position: absolute;
 
@@ -272,8 +328,6 @@ body {
     cursor: pointer;
 }
 
-/* ROLETAS */
-
 .roletas {
     display: flex;
 
@@ -281,7 +335,6 @@ body {
     align-items: center;
 
     gap: 12px;
-
     margin: 30px 0;
 }
 
@@ -303,8 +356,6 @@ body {
     overflow: hidden;
 }
 
-/* NÚMEROS */
-
 .roleta span {
     display: flex;
 
@@ -321,8 +372,6 @@ body {
     font-size: 35px;
     font-weight: bold;
 }
-
-/* BOTÕES DAS ROLETAS */
 
 .roleta button {
     width: 100%;
@@ -342,8 +391,6 @@ body {
     background: #555;
 }
 
-/* CONFIRMAR SENHA */
-
 .confirmar-senha {
     padding: 12px 35px;
 
@@ -362,8 +409,6 @@ body {
     background: #777;
 }
 
-/* MENSAGEM */
-
 #mensagemCadeado {
     min-height: 22px;
     margin-bottom: 0;
@@ -371,9 +416,10 @@ body {
     font-weight: bold;
 }
 
+
 /* =====================================
    RECOMPENSA DO ARMÁRIO
-   ===================================== */
+===================================== */
 
 .recompensa-armario {
     display: none;
@@ -386,19 +432,18 @@ body {
     font-size: 15px;
 }
 
-/* BOTÃO DE RECOLHER */
-
 .botao-recolher {
     display: flex;
     flex-direction: column;
+
     align-items: center;
     gap: 5px;
 
     margin: 15px auto 0;
-
     padding: 10px 25px;
 
     background: transparent;
+
     border: 1px solid #aaa;
     border-radius: 8px;
 
@@ -433,8 +478,338 @@ body {
 
 
 /* =====================================
-   TELA DE ITEM ADQUIRIDO
-   ===================================== */
+   CADEADO DO BAÚ - ENIGMA
+===================================== */
+
+.cadeado-bau {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 500;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.fundo-cadeado-bau {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.88);
+}
+
+.conteudo-cadeado-bau {
+    position: relative;
+    z-index: 2;
+
+    width: 750px;
+    max-width: 90%;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 35px;
+
+    background: linear-gradient(145deg, #33302c, #171717);
+
+    border: 2px solid #b89a68;
+    border-radius: 12px;
+
+    box-shadow: 0 0 35px black;
+
+    text-align: center;
+    color: white;
+}
+
+.titulo-enigma {
+    color: #d8bd80;
+    letter-spacing: 3px;
+    font-size: 22px;
+}
+
+.instrucao-enigma {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.fechar-cadeado-bau {
+    position: absolute;
+
+    top: 10px;
+    right: 15px;
+
+    background: transparent;
+    border: none;
+
+    color: white;
+    font-size: 30px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================
+   ESPAÇOS DAS CONSTELAÇÕES
+===================================== */
+
+.combinacao-constelacoes {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+
+    margin: 30px 0;
+}
+
+.slot-constelacao {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    gap: 12px;
+
+    width: 150px;
+}
+
+.slot-constelacao > span {
+    color: #d8bd80;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.area-imagem-slot {
+    width: 140px;
+    height: 140px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255,255,255,0.06);
+
+    border: 2px dashed #a38b65;
+    border-radius: 10px;
+}
+
+.texto-slot {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.imagem-no-slot {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    cursor: grab;
+}
+
+
+/* =====================================
+   CONSTELAÇÕES DISPONÍVEIS
+===================================== */
+
+.titulo-disponiveis {
+    color: #d8bd80;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+.constelacoes-disponiveis {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 25px;
+
+    min-height: 130px;
+
+    padding: 15px;
+    margin: 20px 0;
+
+    background: rgba(0,0,0,0.3);
+
+    border: 1px solid #66563e;
+    border-radius: 8px;
+}
+
+.imagem-arrastavel {
+    width: 110px;
+    height: 110px;
+
+    object-fit: contain;
+
+    cursor: grab;
+
+    transition: transform 0.2s;
+}
+
+.imagem-arrastavel:hover {
+    transform: scale(1.1);
+}
+
+.imagem-arrastavel:active,
+.imagem-no-slot:active {
+    cursor: grabbing;
+}
+
+
+/* =====================================
+   BOTÃO DESBLOQUEAR BAÚ
+===================================== */
+
+.confirmar-constelacoes {
+    padding: 13px 30px;
+
+    background: #80613e;
+
+    border: 1px solid #b89a68;
+    border-radius: 6px;
+
+    color: white;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.confirmar-constelacoes:hover {
+    background: #a17b4d;
+}
+
+#mensagemBau {
+    min-height: 22px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   JANELA DO BAÚ ABERTO
+===================================== */
+
+.janela-bau-aberto {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 600;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.fundo-janela-bau {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0,0,0,0.85);
+}
+
+.conteudo-bau-aberto {
+    position: relative;
+    z-index: 2;
+
+    width: 700px;
+    max-width: 90%;
+}
+
+.imagem-bau-aberto {
+    display: block;
+
+    width: 100%;
+    max-height: 75vh;
+
+    object-fit: contain;
+}
+
+.fechar-janela-bau {
+    position: absolute;
+
+    top: -30px;
+    right: 0;
+
+    background: transparent;
+    border: none;
+
+    color: white;
+    font-size: 32px;
+
+    cursor: pointer;
+}
+
+.item-bau {
+    position: absolute;
+
+    background: transparent;
+    border: none;
+
+    padding: 0;
+
+    cursor: pointer;
+}
+
+.item-bau img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.pocao-bau {
+    left: 25%;
+    top: 40%;
+
+    width: 15%;
+    height: 25%;
+}
+
+.chave-solitaria-bau {
+    left: 45%;
+    top: 42%;
+
+    width: 17%;
+    height: 22%;
+}
+
+.papel-bau {
+    left: 65%;
+    top: 40%;
+
+    width: 15%;
+    height: 25%;
+}
+
+.mensagem-pocao-bau {
+    position: absolute;
+
+    bottom: -35px;
+    left: 0;
+
+    width: 100%;
+
+    color: white;
+    text-align: center;
+}
+
+
+/* =====================================
+   ITEM ADQUIRIDO
+===================================== */
 
 .item-adquirido {
     display: none;
@@ -445,13 +820,11 @@ body {
     width: 100%;
     height: 100%;
 
-    z-index: 300;
+    z-index: 700;
 
     align-items: center;
     justify-content: center;
 }
-
-/* FUNDO ESCURECIDO */
 
 .fundo-item {
     position: absolute;
@@ -459,8 +832,6 @@ body {
 
     background: rgba(0, 0, 0, 0.82);
 }
-
-/* CONTEÚDO */
 
 .conteudo-item {
     position: relative;
@@ -470,11 +841,7 @@ body {
 
     padding: 30px;
 
-    background: linear-gradient(
-        145deg,
-        #333333,
-        #171717
-    );
+    background: linear-gradient(145deg, #333333, #171717);
 
     border: 1px solid #b69b63;
     border-radius: 12px;
@@ -487,8 +854,6 @@ body {
     animation: aparecerItem 0.5s ease;
 }
 
-/* TÍTULO */
-
 .titulo-item {
     color: #d8bd80;
 
@@ -499,8 +864,6 @@ body {
 
     margin-top: 0;
 }
-
-/* IMAGEM DO ITEM */
 
 .imagem-item {
     width: 180px;
@@ -527,8 +890,6 @@ body {
     filter: drop-shadow(0 0 12px rgba(255,255,255,0.2));
 }
 
-/* NOME E DESCRIÇÃO */
-
 .conteudo-item h2 {
     font-size: 22px;
     margin: 10px 0;
@@ -539,24 +900,25 @@ body {
     font-size: 14px;
 }
 
-/* BOTÃO CONTINUAR */
 .conteudo-item button {
     margin-top: 20px;
     padding: 11px 30px;
+
     background: #8b754c;
+
     border: none;
     border-radius: 5px;
+
     color: white;
     font-weight: bold;
+
     cursor: pointer;
-    transition: background 0.2s;
 }
 
 .conteudo-item button:hover {
     background: #aa9060;
 }
 
-/* ANIMAÇÃO */
 @keyframes aparecerItem {
     from {
         opacity: 0;
@@ -572,23 +934,23 @@ body {
 
 /* =====================================
    INTERFACE DE DIÁLOGO
-   ===================================== */
+===================================== */
 
 .interface-dialogo {
     position: fixed;
     inset: 0;
+
     z-index: 250;
 
     display: none;
     pointer-events: none;
 }
 
-/* IMAGEM LATERAL DA PERSONAGEM */
-
 .imagem-personagem {
     position: absolute;
+
     right: -15%;
-    bottom: 10;
+    bottom: 10px;
 
     height: 200%;
     max-width: 100%;
@@ -602,10 +964,9 @@ body {
     z-index: 2;
 }
 
-/* CAIXA DE DIÁLOGO */
-
 .caixa-dialogo {
     position: absolute;
+
     left: 3%;
     bottom: 3%;
 
@@ -628,10 +989,9 @@ body {
     z-index: 1;
 }
 
-/* NOME DA PERSONAGEM */
-
 .nome-personagem {
     position: absolute;
+
     top: -22px;
     left: 30px;
 
@@ -644,22 +1004,18 @@ body {
 
     font-size: 18px;
     font-weight: bold;
+
     color: white;
 }
 
-/* TEXTO DO DIÁLOGO */
-
 .texto-dialogo {
     color: white;
+
     font-size: 17px;
     line-height: 1.6;
 
     margin: 0;
 }
-
-/* =====================================
-   OPÇÕES DE ESCOLHA
-   ===================================== */
 
 .opcoes-dialogo {
     display: none;
@@ -690,10 +1046,7 @@ body {
 
     cursor: pointer;
 
-    transition:
-        background 0.25s,
-        transform 0.25s,
-        border-color 0.25s;
+    transition: background 0.25s, transform 0.25s, border-color 0.25s;
 }
 
 .opcoes-dialogo button:hover {
@@ -704,9 +1057,10 @@ body {
     transform: translateX(8px);
 }
 
+
 /* =====================================
    APRESENTAÇÃO DO UNIFORME
-   ===================================== */
+===================================== */
 
 .apresentacao-uniforme {
     display: none;
@@ -717,7 +1071,7 @@ body {
     width: 100%;
     height: 100%;
 
-    z-index: 300;
+    z-index: 800;
 
     align-items: center;
     justify-content: center;
@@ -725,21 +1079,16 @@ body {
     overflow: hidden;
 }
 
-/* FUNDO ESCURECIDO */
-
 .fundo-apresentacao {
     position: absolute;
     inset: 0;
 
-    background:
-        radial-gradient(
-            circle at center,
-            rgba(80, 65, 95, 0.55),
-            rgba(5, 5, 10, 0.96)
-        );
+    background: radial-gradient(
+        circle at center,
+        rgba(80, 65, 95, 0.55),
+        rgba(5, 5, 10, 0.96)
+    );
 }
-
-/* CONTEÚDO CENTRAL */
 
 .conteudo-apresentacao {
     position: relative;
@@ -760,8 +1109,6 @@ body {
     animation: entradaUniforme 0.8s ease;
 }
 
-/* TÍTULO */
-
 .titulo-apresentacao {
     color: #d9c3ee;
 
@@ -775,8 +1122,6 @@ body {
     text-shadow: 0 0 15px rgba(190, 150, 230, 0.7);
 }
 
-/* IMAGEM DA PERSONAGEM COM UNIFORME */
-
 .personagem-uniforme {
     display: block;
 
@@ -785,14 +1130,10 @@ body {
 
     object-fit: contain;
 
-    filter: drop-shadow(
-        0 0 25px rgba(190, 160, 220, 0.35)
-    );
+    filter: drop-shadow(0 0 25px rgba(190, 160, 220, 0.35));
 
     animation: destacarPersonagem 1s ease;
 }
-
-/* NOME DO ITEM */
 
 .conteudo-apresentacao h2 {
     margin: 12px 0 5px;
@@ -801,14 +1142,10 @@ body {
     color: #eee2fa;
 }
 
-/* DESCRIÇÃO */
-
 .conteudo-apresentacao p:not(.titulo-apresentacao) {
     color: #c5bdcc;
     font-size: 15px;
 }
-
-/* BOTÃO CONTINUAR */
 
 .conteudo-apresentacao button {
     margin-top: 18px;
@@ -838,12 +1175,7 @@ body {
     transform: scale(1.05);
 }
 
-/* =====================================
-   ANIMAÇÕES
-   ===================================== */
-
 @keyframes entradaUniforme {
-
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -853,11 +1185,9 @@ body {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
 
 @keyframes destacarPersonagem {
-
     from {
         opacity: 0;
         transform: scale(0.92);
@@ -867,12 +1197,86 @@ body {
         opacity: 1;
         transform: scale(1);
     }
-
 }
+
+
+/* =====================================
+   TRANSIÇÃO ENTRE CENAS
+===================================== */
+
+#transicaoCena {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: black;
+
+    opacity: 0;
+    pointer-events: none;
+
+    z-index: 99999;
+
+    transition: opacity 1.5s ease;
+}
+
+#transicaoCena.ativa {
+    opacity: 1;
+    pointer-events: all;
+}
+
+
+/* =====================================
+   BOTÃO SEGUIR AMÉLIA
+===================================== */
+
+.continuar-solitaria {
+    position: fixed;
+
+    bottom: 35px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.continuar-solitaria button {
+    padding: 16px 35px;
+
+    background: #292019;
+    color: #e8d6b0;
+
+    border: 2px solid #b89a68;
+    border-radius: 5px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.continuar-solitaria button:hover {
+    background: #80613e;
+    color: white;
+
+    transform: scale(1.05);
+}
+
 
 /* =====================================
    RESPONSIVIDADE
-   ===================================== */
+===================================== */
 
 @media (max-width: 700px) {
 
@@ -905,32 +1309,26 @@ body {
         font-size: 21px;
     }
 
-}
+    .conteudo-cadeado-bau {
+        padding: 25px 12px;
+    }
 
-/* =====================================
-   TRANSIÇÃO ENTRE CENAS
-===================================== */
+    .combinacao-constelacoes {
+        gap: 5px;
+    }
 
-#transicaoCena {
-    position: fixed;
-    inset: 0;
+    .slot-constelacao {
+        width: 30%;
+    }
 
-    width: 100%;
-    height: 100%;
+    .area-imagem-slot {
+        width: 90px;
+        height: 90px;
+    }
 
-    background-color: black;
+    .imagem-arrastavel {
+        width: 75px;
+        height: 75px;
+    }
 
-    opacity: 0;
-
-    pointer-events: none;
-
-    z-index: 99999;
-
-    transition: opacity 1.5s ease;
-}
-
-#transicaoCena.ativa {
-    opacity: 1;
-
-    pointer-events: all;
 }
