@@ -25,10 +25,10 @@ As seguintes tecnologias foram utilizadas no desenvolvimento:
 
 ## ⚙️ Funcionalidades
 
-- [x] [Funcionalidade concluída].
-- [x] [Funcionalidade concluída].
-- [ ] [Funcionalidade planejada].
-- [ ] [Funcionalidade planejada].
+- [x] [Adicionar itens ao inventário].
+- [x] [Interação com objetos do ambiente].
+- [x] [Diálogo com escolhas].
+- [x] [Quarta funcionalidade].
 
 ## 🖥️ Demonstração
 
@@ -73,6 +73,7 @@ Santa-Gloria/
 │   ├── sistemas/
 │   │   ├── configuracoes.js
 │   │   ├── inventario.js
+│   │   ├── processo.js
 │   │   └── musica.js
 │   │
 │   ├── historia/
